@@ -1,0 +1,204 @@
+@use "../variables";
+
+/* ==========================================================
+                    PIE DE PÁGINA GENERAL
+   ========================================================== */
+
+.pie {
+  background-color: variables.$primary;
+  border-top: 3px solid #b28a50;
+  padding: 3rem 0 1.5rem;
+  font-family: "Cormorant Garamond", serif;
+  color: #fff6e5;
+
+  &__contenido {
+    width: 90%;
+    max-width: 1400px;
+    margin: auto;
+  }
+
+  /* INFORMACIÓN Y CONTACTO */
+
+  &__contacto {
+    text-align: center;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid #b28a50;
+  }
+
+  &__invitacion {
+    font-family: "Uncial Antiqua", serif;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  &__texto {
+    font-size: 1.3rem;
+    color: #d8b779;
+    margin-bottom: 0.25rem;
+  }
+
+  &__correo {
+    font-size: 1.2rem;
+    margin-bottom: 0;
+  }
+
+  /* DISTRIBUCIÓN PRINCIPAL */
+
+  &__principal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    padding: 2rem 0;
+  }
+
+  /* LOGOTIPO E IDENTIDAD VISUAL */
+
+  &__marca {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: #d8b779;
+    text-decoration: none;
+  }
+
+  &__logo {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+  }
+
+  &__identidad {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__nombre {
+    font-family: "Uncial Antiqua", serif;
+    font-size: 1.3rem;
+    color: #fff6e5;
+  }
+
+  &__subtitulo {
+    font-size: 1.1rem;
+    color: #d8b779;
+  }
+
+  /* MENÚ DE NAVEGACIÓN */
+
+  &__navegacion {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  &__enlace {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #fff6e5;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    padding-bottom: 0.25rem;
+
+    &:hover,
+    &:focus-visible {
+      color: #d8b779;
+      border-bottom-color: #d8b779;
+    }
+  }
+
+  /* REDES SOCIALES */
+
+  &__redes {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    color: #d8b779;
+  }
+
+  &__icono {
+    width: 25px;
+    height: 25px;
+  }
+
+  /* CRÉDITOS DEL PROYECTO */
+
+  &__creditos {
+    text-align: center;
+    font-size: 1rem;
+    color: #d8b779;
+
+    p {
+      margin-bottom: 0.25rem;
+    }
+  }
+
+  &__aviso {
+    font-style: italic;
+    color: #fff6e5;
+  }
+}
+
+/* ==========================================================
+                    ADAPTACIÓN RESPONSIVE
+   ========================================================== */
+
+@media (max-width: 1000px) {
+
+  .pie {
+
+    &__principal {
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    &__navegacion {
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .pie {
+    padding: 2rem 0 1rem;
+
+    &__invitacion {
+      font-size: 1.2rem;
+    }
+
+    &__texto {
+      font-size: 1.1rem;
+    }
+
+    &__correo {
+      font-size: 1rem;
+    }
+
+    &__logo {
+      width: 45px;
+      height: 45px;
+    }
+
+    &__nombre {
+      font-size: 1.2rem;
+    }
+
+    &__navegacion {
+      gap: 1rem;
+    }
+
+    &__enlace {
+      font-size: 1.1rem;
+    }
+
+    &__creditos {
+      font-size: 0.9rem;
+    }
+
+  }
+
+}

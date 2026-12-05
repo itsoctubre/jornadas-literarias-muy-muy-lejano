@@ -1,0 +1,13 @@
+/**
+ * Import any npm dependencies in this file
+ * see commented examples below
+ */
+
+@import "variables";
+
+/* CAPA DE CASCADA DE BOOTSTRAP */
+
+@layer bootstrap {
+  /* stylelint-disable-next-line no-invalid-position-at-import-rule -- Importación de Sass dentro de una capa de cascada. */
+  @import "bootstrap/scss/bootstrap";
+}

@@ -1,0 +1,119 @@
+@use "../variables";
+
+/* ==========================================================
+                   ORDEN DE LAS CAPAS DE CASCADA
+   ========================================================== */
+
+@layer ponentes-base, ponentes-componentes, ponentes-adaptaciones;
+
+/* ==========================================================
+                    ESTILOS GENERALES
+   ========================================================== */
+
+@layer ponentes-base {
+
+  .ponentes {
+    background-color: #f4e8d2;
+    padding: 3rem 0;
+    font-family: "Cormorant Garamond", serif;
+    color: variables.$color-pirograbado-sombra;
+  }
+
+  .ponentes__titulo {
+    font-family: "Uncial Antiqua", serif;
+    text-align: center;
+    color: variables.$primary;
+    margin-bottom: 3rem;
+  }
+
+}
+
+/* ==========================================================
+                  COMPONENTES DE LA PÁGINA
+   ========================================================== */
+
+@layer ponentes-componentes {
+
+  /* RETÍCULA FLEXBOX */
+
+  .ponentes__reticula {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    width: 85%;
+    margin: auto;
+  }
+
+  /* DIMENSIONES Y CONTENEDOR DE LAS TARJETAS */
+
+  .ponentes__tarjeta {
+    flex-basis: 30%;
+    container: tarjeta / inline-size;
+  }
+
+  /* ESTILOS DEL CONTENIDO DE LAS TARJETAS */
+
+  .ponentes__contenido {
+    text-align: center;
+  }
+
+  .ponentes__nombre {
+    font-family: "Uncial Antiqua", serif;
+    font-size: 1.4rem;
+    color: variables.$primary;
+  }
+
+  .ponentes__descripcion {
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+
+  .ponentes__imagen {
+    aspect-ratio: 2 / 3;
+    object-fit: contain;
+  }
+
+}
+
+/* ==========================================================
+                    ADAPTACIONES RESPONSIVE
+   ========================================================== */
+
+@layer ponentes-adaptaciones {
+
+  /* TABLET */
+
+  @media (min-width: 768px) and (max-width: 991.98px) {
+
+    .ponentes__tarjeta {
+      flex-basis: 45%;
+    }
+
+  }
+
+  /* MÓVIL */
+
+  @media (max-width: 767.98px) {
+
+    .ponentes__tarjeta {
+      flex-basis: 100%;
+    }
+
+  }
+
+  /* CONTAINER QUERY - ADAPTACIÓN DEL CONTENIDO TEXTUAL */
+
+  @container tarjeta (max-width: 350px) {
+
+    .ponentes__nombre {
+      font-size: 1.1rem;
+    }
+
+    .ponentes__descripcion {
+      font-size: 1rem;
+    }
+
+  }
+
+}

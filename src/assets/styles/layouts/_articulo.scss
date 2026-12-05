@@ -1,0 +1,233 @@
+@use "../variables";
+@use "sass:color";
+
+/* ==========================================================
+                   ORDEN DE LAS CAPAS DE CASCADA
+   ========================================================== */
+
+@layer articulo-base, articulo-componentes, articulo-adaptaciones;
+
+/* ==========================================================
+                    ESTILOS GENERALES
+   ========================================================== */
+
+@layer articulo-base {
+
+  .articulo {
+    background-color: #f4e8d2;
+    padding: 3rem 0;
+    font-family: "Cormorant Garamond", serif;
+    color: variables.$color-pirograbado-sombra;
+
+    &__publicacion {
+      width: 90%;
+      max-width: 1200px;
+      margin: auto;
+      background-color: #fff6e5;
+    }
+
+    &__contenido {
+      width: 80%;
+      max-width: 900px;
+      margin: auto;
+      padding: 3rem 0;
+      container: contenido-articulo / inline-size;
+    }
+  }
+
+}
+
+/* ==========================================================
+                  COMPONENTES DE LA PÁGINA
+   ========================================================== */
+
+@layer articulo-componentes {
+
+  /* PSEUDOCLASE FUNCIONAL :is() - ESTILOS COMUNES */
+
+  .articulo :is(
+    .articulo__titulo,
+    .articulo__encabezado,
+    .articulo__nombre-actividad
+  ) {
+    font-family: "Uncial Antiqua", serif;
+    color: variables.$primary;
+  }
+
+  /* ENCABEZADO DEL ARTÍCULO */
+
+  .articulo__cabecera {
+    text-align: center;
+    padding: 2rem 0;
+    background-color: color.scale(#f4e8d2, $lightness: 40%);
+  }
+
+  .articulo__titulo {
+    font-size: 2.8rem;
+    margin: 3rem 1rem 1rem;
+  }
+
+  .articulo__subtitulo {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .articulo__autoria {
+    font-size: 1.1rem;
+    font-style: italic;
+  }
+
+  /* ESPACIADO ENTRE SECCIONES */
+
+  .articulo__introduccion,
+  .articulo__seccion {
+    margin-bottom: 3rem;
+  }
+
+  /* ESTILOS DEL CONTENIDO TEXTUAL */
+
+  .articulo__encabezado {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .articulo__parrafo {
+    font-size: 1.3rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    text-align: left;
+  }
+
+  .articulo__despedida {
+    font-size: 1.6rem;
+    font-style: italic;
+    text-align: center;
+    color: variables.$primary;
+    margin-top: 3rem;
+  }
+
+  /* INTRODUCCIÓN DEL ARTÍCULO */
+
+  .articulo__introduccion {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .articulo__introduccion > .articulo__parrafo {
+    flex: 1;
+    margin-bottom: 0;
+  }
+
+  /* CITA LITERARIA DESTACADA */
+
+  .articulo__cita {
+    flex-basis: 35%;
+    background-color: #f4e8d2;
+    border-left: 4px solid variables.$primary;
+    padding: 1.5rem;
+    margin: 0;
+    font-size: 1.6rem;
+    font-style: italic;
+    font-weight: 600;
+    line-height: 1.4;
+    color: variables.$primary;
+  }
+
+  /* LISTADO DE ACTIVIDADES */
+
+  .articulo__lista {
+    margin: 2rem 0;
+  }
+
+  .articulo__nombre-actividad {
+    font-size: 1.3rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .articulo__actividad .articulo__parrafo {
+    margin-bottom: 0;
+  }
+
+  /* DIMENSIONES DE LA IMAGEN PRINCIPAL */
+
+  .articulo__imagen-principal {
+    display: block;
+    width: 80%;
+    max-width: 900px;
+    height: auto;
+    margin: auto;
+    border-radius: 1rem;
+  }
+
+  /* DIMENSIONES DEL RESTO DE LAS IMÁGENES */
+
+  .articulo__imagen {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 1rem;
+  }
+
+  /* CONTENEDOR DE LA FOTOGRAFÍA INTERMEDIA */
+
+  .articulo__figura {
+    width: 100%;
+    max-width: 100%;
+    margin: 3rem auto;
+  }
+
+  /* PIE DE IMAGEN */
+
+  .articulo__pie-imagen {
+    text-align: center;
+    font-style: italic;
+    margin-top: 0.75rem;
+  }
+
+  /* CARRUSEL DE IMÁGENES */
+
+  .articulo__carrusel {
+    width: 100%;
+    max-width: 100%;
+    margin: 3rem auto;
+    border-radius: 1rem;
+    overflow: hidden;
+  }
+
+  /* PSEUDOCLASE FUNCIONAL :has() */
+
+  .articulo__seccion:has(.articulo__carrusel) {
+    background-color: #f4e8d2;
+    border-top: 1px solid #b28a50;
+    border-bottom: 1px solid #b28a50;
+    padding: 2rem;
+  }
+
+}
+
+/* ==========================================================
+                    ADAPTACIONES RESPONSIVE
+   ========================================================== */
+
+@layer articulo-adaptaciones {
+
+  /* CONTAINER QUERY - DISTRIBUCIÓN DE LA INTRODUCCIÓN */
+
+  @container contenido-articulo (max-width: 600px) {
+
+    .articulo__introduccion {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 1.5rem;
+    }
+
+    .articulo__cita {
+      flex-basis: auto;
+      font-size: 1.4rem;
+    }
+
+  }
+
+}

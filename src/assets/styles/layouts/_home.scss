@@ -1,0 +1,1114 @@
+@use "../variables";
+
+/* ==========================================================
+                       ESTILOS GENERALES
+   ========================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+/* OCULTACIÓN POR DEFECTO DE LA ESTELA DE MÓVIL Y TABLET */
+
+.poster__estela-movil {
+  display: none;
+}
+
+/* ==========================================================
+              ESTILOS RESPONSIVE COMPARTIDOS
+   ========================================================== */
+
+/* ESCRITORIO */
+
+@media (min-width: 992px) {
+
+  /* FONDO DEL PÓSTER */
+
+  .poster {
+    aspect-ratio: 16 / 9;
+    background-image: url("../images/fondo-portada.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+
+  /* TIPOGRAFÍA Y EFECTO DE PIROGRABADO */
+
+  .poster__texto-cartel {
+    font-family: "Uncial Antiqua", serif;
+    font-size: 1.8vw;
+    line-height: normal;
+    margin: 1em 0;
+    color: variables.$color-pirograbado;
+    text-shadow:
+      -0.025em -0.025em 0.015em variables.$color-pirograbado-sombra,
+      0.025em 0.025em 0.015em variables.$color-pirograbado-luz,
+      0 0 0.04em variables.$color-pirograbado-sombra;
+  }
+
+}
+
+/* TABLET */
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+
+  /* FONDO DEL PÓSTER */
+
+  .poster {
+    aspect-ratio: 3 / 4;
+    background-image: url("../images/fondo-portada-tablet.png");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+
+  /* TIPOGRAFÍA Y EFECTO DE PIROGRABADO */
+
+  .poster__texto-cartel {
+    font-family: "Uncial Antiqua", serif;
+    font-size: 3vw;
+    line-height: normal;
+    margin: 0;
+    text-align: center;
+    color: variables.$color-pirograbado;
+    text-shadow:
+      -0.025em -0.025em 0.015em variables.$color-pirograbado-sombra,
+      0.025em 0.025em 0.015em variables.$color-pirograbado-luz,
+      0 0 0.04em variables.$color-pirograbado-sombra;
+  }
+
+}
+
+/* MÓVIL */
+
+@media (max-width: 767.98px) {
+
+  /* FONDO DEL PÓSTER */
+
+  .poster {
+    min-height: 100vh;
+    background-image: url("../images/fondo-portada-movil.png");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  /* TIPOGRAFÍA Y EFECTO DE PIROGRABADO */
+
+  .poster__texto-cartel {
+    font-family: "Uncial Antiqua", serif;
+    font-size: 4vw;
+    line-height: normal;
+    margin: 0;
+    text-align: center;
+    color: variables.$color-pirograbado;
+    text-shadow:
+      -0.025em -0.025em 0.015em variables.$color-pirograbado-sombra,
+      0.025em 0.025em 0.015em variables.$color-pirograbado-luz,
+      0 0 0.04em variables.$color-pirograbado-sombra;
+  }
+
+  .poster__titulo .poster__texto-cartel {
+    font-size: 5vw;
+  }
+
+  .poster__subtitulo .poster__texto-cartel {
+    font-size: 5vw;
+  }
+
+}
+
+/* ==========================================================
+                  FALLBACK - SIN CSS GRID
+   ========================================================== */
+
+/* DISTRIBUCIÓN ALTERNATIVA COMÚN */
+
+.poster__contenido {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 80%;
+}
+
+.poster__colgante {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: absolute;
+  z-index: 2;
+}
+
+.poster__cartel,
+.poster__titulo,
+.poster__subtitulo {
+  position: absolute;
+}
+
+.poster__cartel {
+  z-index: 1;
+}
+
+.poster__titulo,
+.poster__subtitulo {
+  z-index: 2;
+}
+
+.poster__subtitulo {
+  text-align: center;
+}
+
+.poster__subcartel {
+  width: 100%;
+  height: auto;
+}
+
+/* OCULTACIÓN DE EFECTOS DECORATIVOS */
+
+.poster__particula,
+.poster__luz {
+  display: none;
+}
+
+/* --------------------------------------------------------
+                    FALLBACK - ESCRITORIO
+   -------------------------------------------------------- */
+
+@media (min-width: 992px) {
+
+  /* DIMENSIONES DEL PÓSTER */
+
+  .poster {
+    height: 56.25vw;
+  }
+
+  .poster__contenido {
+    height: 75%;
+  }
+
+  /* CARTEL PRINCIPAL Y TÍTULO */
+
+  .poster__cartel {
+    height: 34vw;
+    width: auto;
+    max-width: 100%;
+    right: 10%;
+    bottom: 0;
+  }
+
+  .poster__titulo {
+  top: 30%;
+  right: 15%;
+  }
+
+  /* MAPACHE, CARTEL SECUNDARIO Y SUBTÍTULO */
+
+  .poster__colgante {
+    width: 23vw;
+    top: 50%;
+    right: 15%;
+  }
+
+  .poster__subtitulo {
+  top: 60%;
+  left: 65%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  }
+
+  /* ELEMENTOS DECORATIVOS */
+
+  .poster__ayuntamiento {
+    position: absolute;
+    width: 18vw;
+    height: auto;
+    top: 35%;
+    left: 35%;
+    opacity: 0.5;
+  }
+
+  .poster__estela {
+    position: absolute;
+    width: 40vw;
+    height: auto;
+    top: 5%;
+    left: 25%;
+    opacity: 0.8;
+  }
+
+}
+
+/* --------------------------------------------------------
+                      FALLBACK - TABLET
+   -------------------------------------------------------- */
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+
+  /* DIMENSIONES DEL PÓSTER */
+
+  .poster {
+    height: 133.333333vw;
+  }
+
+  .poster__contenido {
+    height: 80%;
+  }
+
+  /* CARTEL PRINCIPAL Y TÍTULO */
+
+  .poster__cartel {
+    width: 70%;
+    height: auto;
+    top: 45%;
+    left: 20%;
+  }
+
+  .poster__titulo {
+    top: 58%;
+    left: 55%;
+    transform: translateX(-50%);
+  }
+
+  /* MAPACHE, CARTEL SECUNDARIO Y SUBTÍTULO */
+
+  .poster__colgante {
+    width: 70%;
+    top: 0;
+    left: 15%;
+  }
+
+  .poster__subtitulo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-10%, -15%);
+  text-align: center;
+  z-index: 3;
+  }
+
+  /* OCULTACIÓN DE ELEMENTOS DE ESCRITORIO */
+
+  .poster__ayuntamiento,
+  .poster__estela {
+    display: none;
+  }
+
+  /* ESTELA MÁGICA */
+
+  .poster__estela-movil {
+    display: block;
+    position: absolute;
+    width: 80%;
+    height: 100%;
+    top: 0;
+    left: 10%;
+    opacity: 0.8;
+    z-index: 0;
+    pointer-events: none;
+    mix-blend-mode: screen;
+  }
+
+}
+
+/* --------------------------------------------------------
+                       FALLBACK - MÓVIL
+   -------------------------------------------------------- */
+
+@media (max-width: 767.98px) {
+
+  /* DIMENSIONES DEL PÓSTER */
+
+  .poster {
+    height: 178vw;
+    min-height: 100vh;
+  }
+
+  .poster__contenido {
+    height: 85%;
+  }
+
+  /* CARTEL PRINCIPAL Y TÍTULO */
+
+  .poster__cartel {
+    width: 90%;
+    height: auto;
+    bottom: 0;
+    left: 8%;
+  }
+
+  .poster__titulo {
+  top: 63%;
+  left: 53%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  }
+
+  .poster__titulo .poster__texto-cartel {
+  font-size: 4.5vw;
+  }
+
+  /* MAPACHE, CARTEL SECUNDARIO Y SUBTÍTULO */
+
+  .poster__colgante {
+    width: 100%;
+    top: 0;
+    left: 0;
+  }
+
+  .poster__subtitulo {
+  top: 60%;
+  left: 65%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  }
+
+  /* OCULTACIÓN DE ELEMENTOS DE ESCRITORIO */
+
+  .poster__ayuntamiento,
+  .poster__estela {
+    display: none;
+  }
+
+  /* ESTELA MÁGICA */
+
+  .poster__estela-movil {
+    display: block;
+    position: absolute;
+    width: 100%;
+    height: 110%;
+    top: 0;
+    left: 0;
+    opacity: 0.8;
+    z-index: 0;
+    pointer-events: none;
+    mix-blend-mode: screen;
+  }
+
+}
+
+/* ==========================================================
+               MEJORA PROGRESIVA - CSS GRID
+   ========================================================== */
+
+@supports (display: grid) {
+
+  /* RESTABLECIMIENTO DE LA DISTRIBUCIÓN PARA CSS GRID */
+
+  .poster {
+    height: auto;
+  }
+
+  .poster__contenido {
+    position: static;
+    height: auto;
+    align-items: normal;
+    justify-content: normal;
+  }
+
+  .poster__cartel,
+  .poster__titulo,
+  .poster__colgante,
+  .poster__subtitulo,
+  .poster__ayuntamiento,
+  .poster__estela {
+    position: static;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+  }
+
+  .poster__cartel {
+    z-index: auto;
+  }
+
+  .poster__colgante {
+    width: auto;
+    z-index: auto;
+    align-items: normal;
+  }
+
+  .poster__titulo {
+    white-space: normal;
+  }
+
+  /* RECUPERACIÓN DE LOS EFECTOS DECORATIVOS DE ESCRITORIO */
+
+  @media (min-width: 992px) {
+
+    .poster__particula,
+    .poster__luz {
+      display: block;
+    }
+
+  }
+
+  /* ========================================================
+                       INDEX - ESCRITORIO
+     ======================================================== */
+
+  @media (min-width: 992px) {
+
+    /* CONFIGURACIÓN DEL GRID Y DEL CONTENEDOR */
+
+    .poster__contenido {
+      display: grid;
+      container: poster / inline-size;
+      width: 80%;
+      height: 75%;
+      margin: auto;
+      grid-template-columns: 2fr 3fr;
+      grid-template-rows: repeat(4, minmax(0, 1fr));
+      grid-template-areas:
+        "estela estela"
+        "ayuntamiento titulo"
+        ". subcartel"
+        ". programa";
+    }
+
+    /* CARTEL PRINCIPAL Y TÍTULO */
+
+    .poster__cartel {
+      grid-column: 2;
+      grid-row: 1 / 5;
+      width: auto;
+      height: 34vw;
+      max-width: 100%;
+      object-fit: contain;
+      justify-self: center;
+      align-self: end;
+      transform: translateY(4%);
+      z-index: 1;
+    }
+
+    .poster__titulo {
+      grid-area: titulo;
+      align-self: center;
+      justify-self: center;
+      transform: translateY(25%);
+      z-index: 2;
+    }
+
+    /* MAPACHE, CARTEL SECUNDARIO Y SUBTÍTULO */
+
+    .poster__colgante {
+      grid-area: subcartel;
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr;
+      grid-template-areas: "subcartel";
+      transform-origin: center top;
+      z-index: 2;
+      animation: balanceo-colgante 6s ease-in-out infinite;
+    }
+
+    .poster__subcartel {
+      grid-area: subcartel;
+      width: 23vw;
+      height: auto;
+      justify-self: center;
+      align-self: start;
+      transform: translateX(-14%) translateY(11%);
+      z-index: 2;
+    }
+
+    .poster__subtitulo {
+      grid-area: subcartel;
+      align-self: center;
+      justify-self: center;
+      text-align: center;
+      transform: translateY(40%);
+      z-index: 3;
+    }
+
+    /* ELEMENTOS DECORATIVOS - AYUNTAMIENTO */
+
+    .poster__ayuntamiento {
+      grid-area: ayuntamiento;
+      width: 18vw;
+      height: auto;
+      justify-self: end;
+      align-self: center;
+      opacity: 0.5;
+      transform: translateX(70%) translateY(30%);
+      mask-image: linear-gradient(
+        to bottom,
+        black 75%,
+        transparent 100%
+      );
+      z-index: 1;
+    }
+
+    /* ELEMENTOS DECORATIVOS - ESTELA MÁGICA */
+
+    .poster__estela {
+      grid-area: estela;
+      width: 40vw;
+      height: auto;
+      justify-self: center;
+      align-self: center;
+      opacity: 0.8;
+      transform: rotate(10deg);
+      z-index: 1;
+      animation: palpitar-estela 6s ease-in-out infinite;
+    }
+
+    /* ELEMENTOS DECORATIVOS - PARTÍCULAS MÁGICAS */
+
+    .poster__particula {
+      position: absolute;
+      top: 30%;
+      left: 30%;
+      width: 0.8vw;
+      height: 0.8vw;
+      clip-path: polygon(
+        50% 0%,
+        60% 40%,
+        100% 50%,
+        60% 60%,
+        50% 100%,
+        40% 60%,
+        0% 50%,
+        40% 40%
+      );
+      background: radial-gradient(
+        circle,
+        #fffde8 0%,
+        #ffe080 30%,
+        transparent 70%
+      );
+      border-radius: 50%;
+      z-index: 2;
+      animation: recorrido-particula 8s linear infinite;
+    }
+
+    /* VARIANTES DE LAS PARTÍCULAS MÁGICAS */
+
+    .poster__particula--uno {
+      animation-delay: 0s;
+    }
+
+    .poster__particula--dos {
+      animation-delay: 1s;
+      animation-name: recorrido-particula-alternativo;
+      width: 0.5vw;
+      height: 0.5vw;
+      top: 28%;
+    }
+
+    .poster__particula--tres {
+      animation-delay: 2s;
+    }
+
+    .poster__particula--cuatro {
+      animation-delay: 3s;
+      animation-name: recorrido-particula-alternativo;
+      width: 0.6vw;
+      height: 0.6vw;
+      top: 32%;
+    }
+
+    .poster__particula--cinco {
+      animation-delay: 4s;
+    }
+
+    .poster__particula--seis {
+      animation-delay: 5s;
+      animation-name: recorrido-particula-alternativo;
+      width: 0.4vw;
+      height: 0.4vw;
+      top: 29%;
+    }
+
+    .poster__particula--siete {
+      animation-delay: 6s;
+    }
+
+    .poster__particula--ocho {
+      animation-delay: 7s;
+      animation-name: recorrido-particula-alternativo;
+      width: 0.7vw;
+      height: 0.7vw;
+      top: 31%;
+    }
+
+    /* ELEMENTOS DECORATIVOS - LUZ DEL FAROLILLO */
+
+    .poster__luz {
+      position: absolute;
+      top: 26%;
+      left: 84.5%;
+      width: 6vw;
+      height: 6vw;
+      background: radial-gradient(
+        circle,
+        #ffdf80 0%,
+        #ffb347 30%,
+        transparent 70%
+      );
+      border-radius: 50%;
+      z-index: 2;
+      transform: translate(-50%, -50%);
+      animation: palpitar-luz 4s ease-in-out infinite;
+    }
+
+    /* CONTAINER QUERY - ADAPTACIÓN DE LA ESTELA MÁGICA */
+
+    @container poster (max-width: 900px) {
+      .poster__estela {
+        width: 45cqw;
+      }
+    }
+
+    /* ------------------------------------------------------
+                     ANIMACIONES - ESCRITORIO
+       ------------------------------------------------------ */
+
+    /* ANIMACIÓN DE BALANCEO DEL MAPACHE */
+
+    @keyframes balanceo-colgante {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      25% {
+        transform: rotate(5deg);
+      }
+
+      50% {
+        transform: rotate(0deg);
+      }
+
+      75% {
+        transform: rotate(-5deg);
+      }
+
+      100% {
+        transform: rotate(0deg);
+      }
+    }
+
+    /* ANIMACIÓN DE LA ESTELA MÁGICA */
+
+    @keyframes palpitar-estela {
+      0% {
+        opacity: 0.3;
+      }
+
+      50% {
+        opacity: 0.9;
+      }
+
+      100% {
+        opacity: 0.3;
+      }
+    }
+
+    /* ANIMACIÓN DE PARTÍCULAS - RECORRIDO PRINCIPAL */
+
+    @keyframes recorrido-particula {
+      0% {
+        transform: translate(0, 0);
+        opacity: 0;
+      }
+
+      12.5% {
+        transform: translate(4vw, -1vw);
+        opacity: 0.5;
+      }
+
+      25% {
+        transform: translate(8vw, -3vw);
+        opacity: 1;
+      }
+
+      37.5% {
+        transform: translate(12vw, -4vw);
+        opacity: 1;
+      }
+
+      50% {
+        transform: translate(16vw, -3.5vw);
+        opacity: 1;
+      }
+
+      62.5% {
+        transform: translate(21vw, -2.5vw);
+        opacity: 1;
+      }
+
+      75% {
+        transform: translate(26vw, -4vw);
+        opacity: 0.8;
+      }
+
+      87.5% {
+        transform: translate(31vw, -6.5vw);
+        opacity: 0.5;
+      }
+
+      100% {
+        transform: translate(36vw, -8vw);
+        opacity: 0;
+      }
+    }
+
+    /* ANIMACIÓN DE PARTÍCULAS - RECORRIDO ALTERNATIVO */
+
+    @keyframes recorrido-particula-alternativo {
+      0% {
+        transform: translate(0, 0);
+        opacity: 0;
+      }
+
+      12.5% {
+        transform: translate(3vw, -3vw);
+        opacity: 0.5;
+      }
+
+      25% {
+        transform: translate(7vw, -2vw);
+        opacity: 1;
+      }
+
+      37.5% {
+        transform: translate(11vw, -1vw);
+        opacity: 1;
+      }
+
+      50% {
+        transform: translate(15vw, -5vw);
+        opacity: 1;
+      }
+
+      62.5% {
+        transform: translate(20vw, -7vw);
+        opacity: 1;
+      }
+
+      75% {
+        transform: translate(25vw, -6vw);
+        opacity: 0.8;
+      }
+
+      87.5% {
+        transform: translate(30vw, -4vw);
+        opacity: 0.5;
+      }
+
+      100% {
+        transform: translate(36vw, -9vw);
+        opacity: 0;
+      }
+    }
+
+    /* ANIMACIÓN DE LA LUZ DEL FAROLILLO */
+
+    @keyframes palpitar-luz {
+      0% {
+        opacity: 0.6;
+      }
+
+      50% {
+        opacity: 1;
+      }
+
+      100% {
+        opacity: 0.6;
+      }
+    }
+
+  }
+
+  /* ========================================================
+                         INDEX - TABLET
+     ======================================================== */
+
+  @media (min-width: 768px) and (max-width: 991.98px) {
+
+    /* CONFIGURACIÓN DEL GRID Y DEL CONTENEDOR */
+
+    .poster__contenido {
+      display: grid;
+      container: poster / inline-size;
+      width: 80%;
+      height: 80%;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: 1fr 1fr;
+      grid-template-areas:
+        "subcartel"
+        "titulo";
+      position: relative;
+    }
+
+    /* CONTROL DE VISIBILIDAD DE LOS ELEMENTOS */
+
+    .poster__contenido > * {
+      display: none;
+    }
+
+    /* CARTEL PRINCIPAL Y TÍTULO */
+
+    .poster__cartel {
+      display: block;
+      grid-area: titulo;
+      width: 70%;
+      height: auto;
+      justify-self: center;
+      align-self: center;
+      z-index: 1;
+      transform: translateX(5cqw);
+    }
+
+    .poster__titulo {
+      display: block;
+      grid-area: titulo;
+      justify-self: center;
+      align-self: center;
+      z-index: 2;
+      transform: translate(5cqw, -22cqw);
+    }
+
+    /* MAPACHE, CARTEL SECUNDARIO Y SUBTÍTULO */
+
+    .poster__colgante {
+      grid-area: subcartel;
+      display: grid;
+      width: 70%;
+      justify-self: center;
+      align-self: start;
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr;
+      grid-template-areas: "subcartel";
+      transform-origin: center top;
+      animation: balanceo-colgante-tablet 6s ease-in-out infinite;
+    }
+
+    .poster__subcartel {
+      grid-area: subcartel;
+      width: 100%;
+      height: auto;
+    }
+
+    .poster__subtitulo {
+      grid-area: subcartel;
+      justify-self: center;
+      align-self: center;
+      text-align: center;
+      z-index: 2;
+      transform: translate(10cqw, 5cqw);
+    }
+
+    /* ELEMENTOS DECORATIVOS - ESTELA MÁGICA */
+
+    .poster__estela-movil {
+      display: block;
+      position: absolute;
+      width: 80%;
+      height: 100%;
+      top: 0;
+      left: 10%;
+      opacity: 0.8;
+      pointer-events: none;
+      z-index: 0;
+      mix-blend-mode: screen;
+    }
+
+    /* CONTAINER QUERY - ADAPTACIÓN DEL TÍTULO PRINCIPAL */
+
+    @container poster (min-width: 650px) {
+      .poster__titulo .poster__texto-cartel {
+        font-size: 4.2cqw;
+      }
+    }
+
+    /* ------------------------------------------------------
+                       ANIMACIONES - TABLET
+       ------------------------------------------------------ */
+
+    /* ANIMACIÓN DE BALANCEO DEL MAPACHE */
+
+    @keyframes balanceo-colgante-tablet {
+      0% {
+        transform: rotate(0deg);
+      }
+
+      25% {
+        transform: rotate(5deg);
+      }
+
+      50% {
+        transform: rotate(0deg);
+      }
+
+      75% {
+        transform: rotate(-5deg);
+      }
+
+      100% {
+        transform: rotate(0deg);
+      }
+    }
+
+  }
+
+  /* ========================================================
+                         INDEX - MÓVIL
+     ======================================================== */
+
+  @media (max-width: 767.98px) {
+
+    /* CONFIGURACIÓN DEL GRID Y DEL CONTENEDOR */
+
+    .poster__contenido {
+      display: grid;
+      container: poster / inline-size;
+      width: 80%;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: 1fr 1fr;
+      grid-template-areas:
+        "subcartel"
+        "titulo";
+      position: relative;
+    }
+
+    /* CARTEL PRINCIPAL Y TÍTULO */
+
+    .poster__cartel {
+      grid-area: titulo;
+      width: 100%;
+      height: auto;
+      justify-self: center;
+      align-self: center;
+      transform: translateX(3cqw);
+    }
+
+    .poster__titulo {
+      grid-area: titulo;
+      justify-self: center;
+      align-self: center;
+      z-index: 2;
+      transform: translate(3cqw, -32cqw);
+    }
+
+    /* MAPACHE, CARTEL SECUNDARIO Y SUBTÍTULO */
+
+    .poster__colgante {
+      grid-area: subcartel;
+      min-width: 0;
+      width: 100%;
+      justify-self: center;
+      align-self: start;
+      transform: translateY(10%);
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr;
+      grid-template-areas: "subcartel";
+      transform-origin: center top;
+      animation: balanceo-colgante-movil 6s ease-in-out infinite;
+    }
+
+    .poster__subcartel {
+      width: 100%;
+      height: auto;
+      grid-area: subcartel;
+    }
+
+    .poster__subtitulo {
+      grid-area: subcartel;
+      justify-self: center;
+      align-self: center;
+      text-align: center;
+      z-index: 2;
+      transform: translate(14cqw, 7cqw);
+    }
+
+    /* ELEMENTOS DECORATIVOS - ESTELA MÁGICA */
+
+    .poster__estela-movil {
+      display: block;
+      position: absolute;
+      width: 100%;
+      height: 110%;
+      top: 0;
+      left: 0;
+      opacity: 0.8;
+      pointer-events: none;
+      z-index: 0;
+      mix-blend-mode: screen;
+    }
+
+    /* OCULTACIÓN DE ELEMENTOS DECORATIVOS DE ESCRITORIO */
+
+    .poster__ayuntamiento,
+    .poster__estela,
+    .poster__particula,
+    .poster__luz {
+      display: none;
+    }
+
+    /* CONTAINER QUERY - POSICIONAMIENTO EN MÓVILES PEQUEÑOS */
+
+    @container poster (max-width: 300px) {
+      .poster__colgante {
+        margin-top: 5cqw;
+      }
+
+      .poster__cartel {
+        transform: translate(3cqw, -8cqw);
+      }
+
+      .poster__titulo {
+        transform: translate(3cqw, -40cqw);
+      }
+    }
+
+  }
+
+  /* --------------------------------------------------------
+                       ANIMACIONES - MÓVIL
+     -------------------------------------------------------- */
+
+  /* ANIMACIÓN DE BALANCEO DEL MAPACHE */
+
+  @keyframes balanceo-colgante-movil {
+    0% {
+      transform: translateY(10%) rotate(0deg);
+    }
+
+    25% {
+      transform: translateY(10%) rotate(5deg);
+    }
+
+    50% {
+      transform: translateY(10%) rotate(0deg);
+    }
+
+    75% {
+      transform: translateY(10%) rotate(-5deg);
+    }
+
+    100% {
+      transform: translateY(10%) rotate(0deg);
+    }
+  }
+
+}

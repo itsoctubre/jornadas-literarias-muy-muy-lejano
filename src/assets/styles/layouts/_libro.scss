@@ -1,0 +1,184 @@
+@use "../variables";
+
+/* ==========================================================
+                    ESTILOS GENERALES
+   ========================================================== */
+
+.libro {
+  background-color: oklch(93% 0.035 85);
+  min-height: 100svh;
+  padding: 3rem 0;
+  font-family: "Cormorant Garamond", serif;
+  color: variables.$color-pirograbado-sombra;
+
+  &__titulo {
+    font-family: "Uncial Antiqua", serif;
+    font-size: 2.8rem;
+    color: variables.$primary;
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+
+  &__subtitulo {
+    font-size: 1.5rem;
+    font-style: italic;
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  &__contenido {
+    width: 90%;
+    max-width: 1000px;
+    margin: auto;
+    container: contenido-libro / inline-size;
+  }
+
+  &__ejemplar {
+    margin: auto;
+  }
+}
+
+/* ==========================================================
+                    PÁGINAS DE TEXTO
+   ========================================================== */
+
+.libro__pagina {
+  background-color: oklch(97% 0.025 85);
+  border: 1px solid oklch(67% 0.09 75);
+  padding: 2.5rem;
+  box-shadow: inset 0 0 25px #d8c29a;
+  overflow: hidden;
+
+  h2 {
+    font-family: "Uncial Antiqua", serif;
+    font-size: 1.6rem;
+    color: variables.$primary;
+    text-align: center;
+    border-bottom: 1px solid oklch(67% 0.09 75);
+    padding-bottom: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  p {
+    font-size: 1.3rem;
+    line-height: 1.5;
+    text-align: left;
+    margin-bottom: 1.5rem;
+  }
+}
+
+/* ==========================================================
+                    PÁGINAS FOTOGRÁFICAS
+   ========================================================== */
+
+.libro__pagina--fotografia {
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+.libro__fotografia {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ==========================================================
+                    NUMERACIÓN DE PÁGINAS
+   ========================================================== */
+
+.libro__numero {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-size: 1.1rem;
+  color: variables.$primary;
+}
+
+/* ==========================================================
+                    PORTADA Y CONTRAPORTADA
+   ========================================================== */
+
+.libro__pagina[data-density="hard"] {
+  background-color: variables.$primary;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+.libro__cubierta {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ==========================================================
+                    CONTROLES DE NAVEGACIÓN
+   ========================================================== */
+
+.libro__controles {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.libro__contador {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: variables.$primary;
+  text-align: center;
+  min-width: 150px;
+}
+
+/* ==========================================================
+                    CONTAINER QUERIES
+   ========================================================== */
+
+@container contenido-libro (max-width: 800px) {
+
+  .libro__pagina:not(.libro__pagina--fotografia):not([data-density="hard"]) {
+    padding: clamp(0.75rem, 3cqi, 2rem);
+
+    h2 {
+      font-size: clamp(1.1rem, 3.2cqi, 1.6rem);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      font-size: clamp(0.95rem, 2.8cqi, 1.3rem);
+      line-height: 1.4;
+      margin-bottom: 0.75rem;
+    }
+  }
+
+  .libro__numero {
+    bottom: 0.5rem;
+    font-size: 0.9rem;
+  }
+
+  .libro__controles {
+    gap: 2cqi;
+    flex-wrap: wrap;
+  }
+
+  .libro__contador {
+    min-width: 0;
+    font-size: 1.1rem;
+  }
+
+}
+
+@container contenido-libro (max-width: 420px) {
+
+  .libro__controles {
+    flex-direction: column;
+  }
+
+}
